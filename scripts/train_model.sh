@@ -1,0 +1,49 @@
+
+CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
+NPROC_PER_NODE=8 \
+swift rlhf \
+    --rlhf_type grpo \
+    --model /path_of_your_pretrained_model \
+    --model_type your_model_type \
+    --dataset /rl_dataset \
+    --load_from_cache_file true \
+    --torch_dtype bfloat16 \
+    --beta 0.0 \
+    --steps_per_generation 4 \
+    --num_train_epochs 1 \
+    --per_device_train_batch_size 1 \
+    --gradient_accumulation_steps 2 \
+    --chord_sft_per_device_train_batch_size 1 \
+    --chord_sft_dataset /sft_dataset \
+    --chord_enable_phi_function false \
+    --chord_mu_warmup_steps 0 \
+    --chord_mu_decay_steps 200 \
+    --chord_mu_peak 0.9 \
+    --chord_mu_valley 0.05 \
+    --num_generations 8 \
+    --train_type full \
+    --external_plugins /path_of_your_defined_reward_functions \
+    --reward_funcs answer_format segmentation_format bbox_iou bbox_l1 bbox_count bbox_giou bbox_ciou soft_overlong\
+    --use_vllm false \
+    --max_completion_length 256 \
+    --overlong_filter true \
+    --offload_optimizer true \
+    --offload_model true \
+    --sleep_level 1 \
+    --save_steps 1000 \
+    --learning_rate 1e-6 \
+    --save_total_limit 2 \
+    --logging_steps 50 \
+    --warmup_ratio 0.05 \
+    --dataloader_num_workers 4 \
+    --deepspeed zero1 \
+    --log_completions true \
+    --report_to tensorboard \
+    --output_dir /your_output_dir \
+    --logging_dir /your_log_dir \
+    --epsilon_high 0.28 \
+    --dynamic_sample true \
+    --max_resample_times 3 \
+    --loss_type bnpo \
+    --overlong_filter true \
+    --soft_cache_length 128
